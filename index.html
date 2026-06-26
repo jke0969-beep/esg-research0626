@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 驅動 × ESG 綠色農產電商 — 期末研究成果</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ──────────────────────────────────────────── */
+    :root {
+      --forest:   #1a3a2a;   /* deep forest green – primary bg */
+      --moss:     #2d5a3d;   /* moss – section bg */
+      --sage:     #4e8c62;   /* sage – accent */
+      --sprout:   #7fc49e;   /* sprout – highlight */
+      --earth:    #c8a96e;   /* warm earth – gold accent */
+      --cream:    #f5f0e8;   /* warm cream – surface */
+      --paper:    #fdfaf4;   /* paper white – text bg */
+      --ink:      #1c2b22;   /* near-black ink */
+      --mist:     #e8ede9;   /* cool mist – border */
+
+      --font-display: 'Noto Serif TC', serif;
+      --font-body:    'Noto Sans TC', sans-serif;
+      --font-data:    'Space Grotesk', sans-serif;
+
+      --radius: 8px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 24px rgba(26,58,42,.12);
+      --shadow-hover: 0 8px 40px rgba(26,58,42,.22);
+    }
+
+    /* ── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(26,58,42,.97);
+      backdrop-filter: blur(8px);
+      padding: 0 2rem;
+      display: flex; align-items: center; gap: 0;
+      border-bottom: 1px solid rgba(126,196,158,.2);
+    }
+    .nav-logo {
+      font-family: var(--font-data);
+      font-size: .75rem;
+      color: var(--sprout);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 1rem 1.5rem 1rem 0;
+      border-right: 1px solid rgba(255,255,255,.1);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex; flex-wrap: wrap; gap: 0;
+      list-style: none;
+      padding-left: .5rem;
+    }
+    .nav-links a {
+      display: block;
+      padding: .9rem .9rem;
+      font-size: .8rem;
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--sprout); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+    }
+    /* botanical line art SVG background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='900' height='600' viewBox='0 0 900 600' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='820' cy='80' r='180' fill='%232d5a3d' opacity='.4'/%3E%3Ccircle cx='80' cy='520' r='140' fill='%232d5a3d' opacity='.3'/%3E%3Ccircle cx='450' cy='300' r='300' fill='%232d5a3d' opacity='.1'/%3E%3Cpath d='M820 80 Q700 200 580 300' stroke='%234e8c62' stroke-width='1' opacity='.3'/%3E%3Cpath d='M80 520 Q200 400 320 300' stroke='%234e8c62' stroke-width='1' opacity='.3'/%3E%3C/svg%3E");
+      background-size: cover;
+      opacity: .6;
+    }
+    .hero-eyebrow {
+      position: relative;
+      font-family: var(--font-data);
+      font-size: .72rem;
+      letter-spacing: .25em;
+      color: var(--earth);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '──';
+      margin: 0 .75rem;
+      opacity: .5;
+    }
+    .hero h1 {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+      max-width: 800px;
+      margin: 0 auto 1.25rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--sprout);
+    }
+    .hero-subtitle {
+      position: relative;
+      color: rgba(255,255,255,.65);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-tags {
+      position: relative;
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .tag {
+      background: rgba(126,196,158,.15);
+      border: 1px solid rgba(126,196,158,.35);
+      color: var(--sprout);
+      font-size: .75rem;
+      padding: .3rem .85rem;
+      border-radius: 999px;
+      font-family: var(--font-data);
+      letter-spacing: .05em;
+    }
+    .hero-stat-row {
+      position: relative;
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 2rem;
+      text-align: center;
+      min-width: 140px;
+    }
+    .hero-stat-num {
+      font-family: var(--font-data);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--earth);
+      display: block;
+    }
+    .hero-stat-label {
+      font-size: .75rem;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .05em;
+    }
+
+    /* ── SECTION WRAPPER ─────────────────────────────────── */
+    section { padding: 5rem 2rem; }
+    section:nth-child(even) { background: var(--cream); }
+    .container { max-width: 980px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--font-data);
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      line-height: 1.35;
+    }
+    .section-divider {
+      width: 48px; height: 3px;
+      background: var(--earth);
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+    .section-intro {
+      color: #4a5a50;
+      max-width: 660px;
+      margin-bottom: 3rem;
+      font-size: 1.03rem;
+    }
+
+    /* ── KEY FINDINGS ────────────────────────────────────── */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .finding-card {
+      background: var(--paper);
+      border: 1px solid var(--mist);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .finding-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+    .finding-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--sage);
+    }
+    .finding-num {
+      font-family: var(--font-data);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--mist);
+      position: absolute; top: 1rem; right: 1.5rem;
+      line-height: 1;
+      user-select: none;
+    }
+    .finding-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: .75rem;
+      line-height: 1.4;
+    }
+    .finding-card p {
+      font-size: .9rem;
+      color: #4a5a50;
+      line-height: 1.7;
+    }
+    .finding-badge {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: var(--font-data);
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--earth);
+      letter-spacing: .08em;
+    }
+
+    /* ── DATA VIZ BAR ────────────────────────────────────── */
+    .data-bar-section {
+      background: var(--forest);
+      color: #fff;
+    }
+    .data-bar-section .section-title { color: #fff; }
+    .data-bar-section .section-label { color: var(--sprout); }
+    .ahp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-data);
+      font-size: .88rem;
+      margin-top: 1.5rem;
+    }
+    .ahp-table th {
+      text-align: left;
+      color: var(--sprout);
+      font-weight: 500;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .75rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .ahp-table td {
+      padding: .75rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      color: rgba(255,255,255,.8);
+    }
+    .ahp-table tr:hover td { background: rgba(255,255,255,.04); }
+    .bar-wrap {
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .bar-track {
+      flex: 1; height: 6px;
+      background: rgba(255,255,255,.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--sage), var(--sprout));
+      transition: width .8s ease;
+    }
+    .bar-val {
+      font-size: .78rem;
+      color: var(--earth);
+      font-weight: 700;
+      min-width: 40px;
+      text-align: right;
+    }
+    .rank-badge {
+      display: inline-block;
+      background: rgba(126,196,158,.2);
+      color: var(--sprout);
+      font-size: .65rem;
+      font-weight: 700;
+      padding: .15rem .45rem;
+      border-radius: 999px;
+      letter-spacing: .05em;
+    }
+
+    /* ── MEMBER CARDS ────────────────────────────────────── */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .member-card {
+      background: var(--paper);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--mist);
+      box-shadow: var(--shadow);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .member-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+    .member-photo-wrap {
+      width: 100%; height: 260px;
+      overflow: hidden;
+      background: var(--mist);
+      position: relative;
+    }
+    .member-photo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .4s ease;
+    }
+    .member-card:hover .member-photo-wrap img { transform: scale(1.04); }
+    .member-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, var(--moss), var(--sage));
+      color: rgba(255,255,255,.6);
+    }
+    .member-info { padding: 1.5rem; }
+    .member-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: .25rem;
+    }
+    .member-role {
+      font-family: var(--font-data);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      color: var(--sage);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .member-bio {
+      font-size: .88rem;
+      color: #4a5a50;
+      line-height: 1.75;
+    }
+
+    /* ── MEDIA SECTIONS ──────────────────────────────────── */
+    .media-card {
+      background: var(--paper);
+      border: 1px solid var(--mist);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .media-card-header {
+      background: var(--forest);
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .media-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(126,196,158,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .media-card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .media-card-sub {
+      font-size: .78rem;
+      color: rgba(255,255,255,.5);
+      margin-top: .1rem;
+    }
+    .embed-wrap {
+      width: 100%; background: #000;
+      position: relative;
+    }
+    .embed-wrap iframe {
+      width: 100%;
+      display: block;
+      border: none;
+    }
+    .embed-wrap video {
+      width: 100%;
+      display: block;
+      max-height: 480px;
+    }
+    .media-card-footer {
+      padding: 1rem 1.5rem;
+      display: flex; gap: .75rem; flex-wrap: wrap;
+      border-top: 1px solid var(--mist);
+    }
+
+    /* ── BUTTONS ─────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .6rem 1.25rem;
+      border-radius: var(--radius);
+      font-family: var(--font-data);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: all .2s;
+    }
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--forest); }
+    .btn-outline {
+      background: transparent;
+      color: var(--sage);
+      border: 1.5px solid var(--sage);
+    }
+    .btn-outline:hover { background: var(--sage); color: #fff; }
+    .btn-earth {
+      background: var(--earth);
+      color: var(--forest);
+    }
+    .btn-earth:hover { background: #b8945a; }
+
+    /* ── TRANSCRIPT PREVIEW ──────────────────────────────── */
+    .transcript-box {
+      background: var(--cream);
+      border: 1px solid var(--mist);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1rem;
+      font-size: .87rem;
+      color: #4a5a50;
+      line-height: 1.85;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .transcript-box strong { color: var(--sage); }
+
+    /* ── NOTICE BOX ──────────────────────────────────────── */
+    .notice {
+      background: rgba(78,140,98,.08);
+      border: 1px solid rgba(78,140,98,.25);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      font-size: .85rem;
+      color: #3a6048;
+      margin-bottom: 1.5rem;
+      display: flex; gap: .5rem; align-items: flex-start;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--forest);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: .82rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    footer strong { color: var(--sprout); }
+
+    /* ── SCROLLBAR ───────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--mist); }
+    ::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 3px; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .nav-links a { padding: .8rem .6rem; font-size: .74rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .hero { padding: 4rem 1.25rem 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ░░ NAV ░░ -->
+<nav>
+  <div class="nav-logo">🌱 ESG × AI 研究</div>
+  <ul class="nav-links">
+    <li><a href="#intro">專題介紹</a></li>
+    <li><a href="#findings">研究發現</a></li>
+    <li><a href="#data">數據洞察</a></li>
+    <li><a href="#report">研究報告</a></li>
+    <li><a href="#slides">簡報成果</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#video">影片總覽</a></li>
+    <li><a href="#team">研究團隊</a></li>
+  </ul>
+</nav>
+
+<!-- ░░ HERO ░░ -->
+<header class="hero">
+  <p class="hero-eyebrow">屏科大農企管理系 ⋅ 期末研究成果</p>
+  <h1>
+    <em>AI 驅動</em>與 ESG 永續思維下之<br>
+    綠色農產電商消費者行為<br>
+    與行銷戰略結構性分析
+  </h1>
+  <p class="hero-subtitle">
+    打破品牌迷思的數據洞察——從 AHP、SEM 實證分析到 AI 科技解方，探討真正驅動綠色農產購買的關鍵力量。
+  </p>
+  <div class="hero-tags">
+    <span class="tag">ESG 永續供應鏈</span>
+    <span class="tag">AI 驅動電商</span>
+    <span class="tag">綠色行銷</span>
+    <span class="tag">AHP 層級分析法</span>
+    <span class="tag">結構方程模型 SEM</span>
+    <span class="tag">防漂綠機制</span>
+  </div>
+  <div class="hero-stat-row">
+    <div class="hero-stat">
+      <span class="hero-stat-num">&lt;5%</span>
+      <span class="hero-stat-label">農產電商滲透率</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">4.84</span>
+      <span class="hero-stat-label">消費者對溯源透明度需求<br>（滿分 5 分）</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">0.661</span>
+      <span class="hero-stat-label">易用性 → 有用性 路徑係數</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">7</span>
+      <span class="hero-stat-label">整合學術文獻篇數</span>
+    </div>
+  </div>
+</header>
+
+<!-- ░░ INTRO ░░ -->
+<section id="intro">
+  <div class="container">
+    <p class="section-label">研究背景</p>
+    <h2 class="section-title">為什麼「愛地球」的消費者<br>還是不買綠色農產品？</h2>
+    <div class="section-divider"></div>
+    <p class="section-intro">
+      在氣候變遷與 ESG 浪潮推波助瀾下，「綠色消費」與「永續農業」成為顯學——
+      但農產品透過電商銷售的比例仍不到 <strong>5%</strong>。本研究試圖解答這個矛盾：
+      消費者嘴上支持環保，荷包卻不配合，癥結究竟在哪裡？
+    </p>
+    <div class="findings-grid" style="margin-top:0;">
+      <div class="finding-card">
+        <div class="finding-num">01</div>
+        <h3>利他 vs. 自利的拉扯</h3>
+        <p>消費者認同 ESG 理念（利他動機），但真正影響購買決策的，往往是價格、便利性等自利因素。環保理想一旦遭遇「綠色溢價」，往往敗下陣來。</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">02</div>
+        <h3>農產電商的結構性挑戰</h3>
+        <p>農產品具有易腐性、季節性等特質，冷鏈物流成本高昂，加上小農缺乏資源建立即時客服，形成極高的服務門檻。</p>
+      </div>
+      <div class="finding-card">
+        <div class="finding-num">03</div>
+        <h3>漂綠風險侵蝕信任</h3>
+        <p>消費者對「碳足跡標示」與「產銷履歷」的要求高達 4.8 分（滿分 5 分），若企業無法提供可驗證的 ESG 數據，將嚴重損害品牌聲譽。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ KEY FINDINGS ░░ -->
+<section id="findings">
+  <div class="container">
+    <p class="section-label">研究發現</p>
+    <h2 class="section-title">五大關鍵洞察</h2>
+    <div class="section-divider"></div>
+    <p class="section-intro">整合 AHP、SEM 與路徑分析之實證數據，揭示反直覺的消費者行為真相。</p>
+
+    <div class="findings-grid">
+      <div class="finding-card">
+        <div class="finding-num">F1</div>
+        <h3>🏆 品牌光環並非決勝關鍵</h3>
+        <p>AHP 分析（C.I.=0.023, C.R.=0.021）顯示：「品牌知名度」在所有因素中排名墊底（權重僅 0.010）。消費者最在乎的是<strong>客服回應性（0.144）</strong>與<strong>物流可靠性（0.116）</strong>。砸廣告不如強化服務。</p>
+        <span class="finding-badge">AHP 第一名：服務品質 0.308</span>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-num">F2</div>
+        <h3>🖥️ 易用性凌駕於環保理念</h3>
+        <p>SEM 路徑分析證實：網站「易用性知覺」對「有用性知覺」的影響力（β = 0.661～0.744）遠超消費者對有機農業本身的認同度。網站購物車卡頓，比環保理念更快驅走顧客。</p>
+        <span class="finding-badge">路徑係數 β = 0.661</span>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-num">F3</div>
+        <h3>🌿 真實的 ESG 承諾能拉升採購意願</h3>
+        <p>「供應商之環境承諾」路徑係數達 0.314（極顯著），「品牌評估」達 0.572。企業參與碳市場並展現策略性綠色行銷導向（SGMO），能顯著提升無形資產與企業聲譽。</p>
+        <span class="finding-badge">環境承諾 → 採購意願 β = 0.314</span>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-num">F4</div>
+        <h3>📊 資訊透明度是最強信任武器</h3>
+        <p>消費者對農產品資訊的期待中，「產地來源與品質認證」（Mean = 4.839）與「可追溯生產流通資訊」（Mean = 4.742）均接近滿分。這與韓日政府強制推行的綠色採購標準高度吻合。</p>
+        <span class="finding-badge">Mean = 4.84 / 5.0</span>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-num">F5</div>
+        <h3>🤖 AI 是解決痛點的核心引擎</h3>
+        <p>針對上述發現，研究提出三大 AI 解方：① AI 智能客服解決「回應性」痛點；② AI 動態定價平衡冷鏈成本與免運期待；③ AI ×區塊鏈溯源防漂綠，將 ESG 數據轉化為商業轉換率。</p>
+        <span class="finding-badge">ESG 給理由 × AI 給能力</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ DATA VIZ ░░ -->
+<section id="data" class="data-bar-section">
+  <div class="container">
+    <p class="section-label">數據洞察</p>
+    <h2 class="section-title">AHP 關鍵因素權重排行</h2>
+    <div class="section-divider" style="background:var(--earth);"></div>
+    <p style="color:rgba(255,255,255,.6); font-size:.95rem; margin-bottom:2rem;">
+      消費者選擇農產品電商的次要關鍵因素（前五名 vs. 末位），數據來自 AHP 一致性檢定（C.R. = 0.021 &lt; 0.1）。
+    </p>
+    <table class="ahp-table">
+      <thead>
+        <tr>
+          <th>排名</th>
+          <th>關鍵因素</th>
+          <th>所屬主構面</th>
+          <th style="width:200px;">整體權重</th>
+          <th>權重值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank-badge">#1</span></td>
+          <td>客服即時回應性</td>
+          <td>服務品質</td>
+          <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div></td>
+          <td class="bar-val">0.144</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">#2</span></td>
+          <td>物流完整送達可靠性</td>
+          <td>服務品質</td>
+          <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div></td>
+          <td class="bar-val">0.116</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">#3</span></td>
+          <td>運費方案（免運門檻）</td>
+          <td>行銷活動</td>
+          <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div></div></td>
+          <td class="bar-val">0.090</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">#4</span></td>
+          <td>網站安全性（資安防護）</td>
+          <td>系統設計</td>
+          <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div></div></td>
+          <td class="bar-val">0.089</td>
+        </tr>
+        <tr>
+          <td><span class="rank-badge">#5</span></td>
+          <td>產品品質（外觀與穩定性）</td>
+          <td>產品特性</td>
+          <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:53%"></div></div></div></td>
+          <td class="bar-val">0.077</td>
+        </tr>
+        <tr style="opacity:.5;">
+          <td><span class="rank-badge" style="background:rgba(200,80,80,.2);color:#e07070;">#16</span></td>
+          <td>品牌知名度</td>
+          <td>品牌價值</td>
+          <td><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:7%;background:rgba(200,80,80,.6);"></div></div></div></td>
+          <td class="bar-val" style="color:#e07070;">0.010</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ░░ REPORT ░░ -->
+<section id="report">
+  <div class="container">
+    <p class="section-label">研究報告</p>
+    <h2 class="section-title">完整期末研究報告</h2>
+    <div class="section-divider"></div>
+    <div class="notice">
+      📄 以下嵌入完整研究報告 PDF。若您的瀏覽器不支援 PDF 預覽，請使用下方下載按鈕。
+    </div>
+    <div class="media-card">
+      <div class="media-card-header">
+        <div class="media-icon">📄</div>
+        <div>
+          <div class="media-card-title">AI 驅動電商 ESG 通路與綠色農產行銷研究報告</div>
+          <div class="media-card-sub">整合 AHP、SEM 與路徑分析 ⋅ 7 篇文獻綜合實證</div>
+        </div>
+      </div>
+      <div class="embed-wrap">
+        <iframe
+          src="assets/pdf/research-report.pdf"
+          height="580"
+          title="研究報告 PDF">
+        </iframe>
+      </div>
+      <div class="media-card-footer">
+        <a class="btn btn-primary" href="assets/pdf/research-report.pdf" download>
+          ⬇ 下載研究報告 PDF
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ SLIDES ░░ -->
+<section id="slides">
+  <div class="container">
+    <p class="section-label">簡報成果</p>
+    <h2 class="section-title">10 頁研究簡報</h2>
+    <div class="section-divider"></div>
+    <div class="notice">
+      🖼 PPT 已轉為 PDF 格式嵌入。如需原始 PPTX 檔案，請使用下載按鈕。
+    </div>
+    <div class="media-card">
+      <div class="media-card-header">
+        <div class="media-icon">🖼</div>
+        <div>
+          <div class="media-card-title">AI 驅動電商 ESG 通路與綠色農產行銷簡報</div>
+          <div class="media-card-sub">封面至結論 × AI 戰略建議 ⋅ 10 張投影片</div>
+        </div>
+      </div>
+      <div class="embed-wrap">
+        <iframe
+          src="assets/pdf/slides.pdf"
+          height="560"
+          title="研究簡報 PDF">
+        </iframe>
+      </div>
+      <div class="media-card-footer">
+        <a class="btn btn-primary" href="assets/pdf/slides.pdf" download>
+          ⬇ 下載簡報 PDF
+        </a>
+        <a class="btn btn-outline" href="assets/pdf/slides-original.pptx" download>
+          ⬇ 下載原始 PPTX
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ PODCAST ░░ -->
+<section id="podcast">
+  <div class="container">
+    <p class="section-label">Podcast</p>
+    <h2 class="section-title">綠色消費的信任與物流大戰</h2>
+    <div class="section-divider"></div>
+    <p class="section-intro">
+      以對談形式深入解析研究核心：品牌光環的破滅、ESG 信任建構，以及 AI 三大戰略解方。
+    </p>
+    <div class="media-card">
+      <div class="media-card-header">
+        <div class="media-icon">🎙</div>
+        <div>
+          <div class="media-card-title">《綠色消費的信任與物流大戰》</div>
+          <div class="media-card-sub">主持人 A（提問擔當）× 主持人 B（數據分析擔當）</div>
+        </div>
+      </div>
+      <div class="embed-wrap">
+        <video controls poster="">
+          <source src="assets/media/podcast.mp4" type="video/mp4" />
+          您的瀏覽器不支援 video 標籤，請下載後播放。
+        </video>
+      </div>
+      <div class="media-card-footer">
+        <a class="btn btn-primary" href="assets/media/podcast.mp4" download>
+          ⬇ 下載 Podcast MP4
+        </a>
+        <a class="btn btn-outline" href="assets/pdf/transcript.pdf" download>
+          📝 下載逐字稿 PDF
+        </a>
+      </div>
+    </div>
+
+    <!-- Transcript preview -->
+    <h3 style="margin-top:2.5rem; margin-bottom:.75rem; font-family:var(--font-display); color:var(--forest); font-size:1rem;">逐字稿節錄</h3>
+    <div class="transcript-box">
+      <p><strong>主持人 A：</strong>農產品透過電商販售的比例竟然還不到整體農業產值的 5%！這到底是為什麼呢？</p>
+      <br>
+      <p><strong>主持人 B：</strong>消費者購買綠色產品雖然是一種「利他行為」，但最終決定要不要掏錢的，往往還是個人成本、便利性這些「自利」的消費價值。如果東西太貴或是網站很難用，再高的環保理想也會被現實打敗。</p>
+      <br>
+      <p><strong>主持人 A：</strong>那如果我們看實證數據，消費者在網路上買農產品，最看重的到底是什麼？難道不是品牌夠不夠大、夠不夠有名嗎？</p>
+      <br>
+      <p><strong>主持人 B：</strong>這就是最反直覺的地方了！「品牌知名度」的重要性竟然是敬陪末座的。第一名是「服務品質」——客服的回應性以及物流的可靠性。</p>
+      <br>
+      <p><strong>主持人 B（結語）：</strong>「ESG 提供了消費者購買綠色農產的『理由』，但 AI 科技提供了讓交易順利完成的『能力』。」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ VIDEO ░░ -->
+<section id="video">
+  <div class="container">
+    <p class="section-label">影片總覽</p>
+    <h2 class="section-title">永續市場生態系教學影片</h2>
+    <div class="section-divider"></div>
+    <p class="section-intro">
+      從消費者點擊到企業碳權，完整呈現永續市場生態系的運作邏輯與 ESG 商業模式。
+    </p>
+    <div class="media-card">
+      <div class="media-card-header">
+        <div class="media-icon">🎬</div>
+        <div>
+          <div class="media-card-title">永續市場生態系 — 從消費者點擊到企業碳權</div>
+          <div class="media-card-sub">Video Overview ⋅ 研究成果可視化教學</div>
+        </div>
+      </div>
+      <div class="embed-wrap">
+        <video controls>
+          <source src="assets/media/video-overview.mp4" type="video/mp4" />
+          您的瀏覽器不支援 video 標籤，請下載後播放。
+        </video>
+      </div>
+      <div class="media-card-footer">
+        <a class="btn btn-primary" href="assets/media/video-overview.mp4" download>
+          ⬇ 下載影片 MP4
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ TEAM ░░ -->
+<section id="team">
+  <div class="container">
+    <p class="section-label">研究團隊</p>
+    <h2 class="section-title">關於我們</h2>
+    <div class="section-divider"></div>
+    <p class="section-intro">屏東科技大學農企業管理系二年級 ⋅ 期末專題小組</p>
+
+    <div class="members-grid">
+
+      <!-- 成員 1 -->
+      <div class="member-card">
+        <div class="member-photo-wrap">
+          <img src="assets/images/member-1.jpg" alt="林菀婧" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="member-photo-placeholder" style="display:none;">🌿</div>
+        </div>
+        <div class="member-info">
+          <div class="member-name">林菀婧</div>
+          <div class="member-role">網站建立 / ESG 整合分析</div>
+          <p class="member-bio">
+            哈囉！大家好，我是林菀婧，目前就讀屏科大農企管理系二年級。在這次的期末專題中，我主要負責<strong>研究成果網站的建立</strong>，將整個研究成果以視覺化、易於瀏覽的方式呈現給觀看者。<br><br>
+            我擅長將 ESG 減碳指標、AI 科技與電商行銷的概念加以整合，並以清晰的架構呈現複雜的學術內容。在這次的研究中，我深入分析了消費者在綠色電商上的真實痛點——無論是「品牌光環不如服務實力」的反直覺發現，還是「ESG 信任建構需要可驗證數據」的現實挑戰，我都試圖以使用者友善的方式在網站上加以呈現。<br><br>
+            我相信，一個好的研究不僅止於論文，更需要透過合適的媒介傳遞給更廣大的受眾。如何運用 AI 技術將「愛地球的理念」轉化為「高轉換率的商業模式」，是我最感興趣的研究核心，也是這個網站希望傳遞的核心訊息。謝謝大家的瀏覽！
+          </p>
+        </div>
+      </div>
+
+      <!-- 成員 2 -->
+      <div class="member-card">
+        <div class="member-photo-wrap">
+          <img src="assets/images/member-2.jpg" alt="吳廷凱" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="member-photo-placeholder" style="display:none;">🌾</div>
+        </div>
+        <div class="member-info">
+          <div class="member-name">吳廷凱</div>
+          <div class="member-role">文獻彙整 / AI 解方策略</div>
+          <p class="member-bio">
+            大家好，我是吳廷凱，目前就讀屏科大農企管理系二年級。在這次的期末研究報告中，我主要負責<strong>資料統整與文獻彙整</strong>，系統性地梳理了七篇學術碩士論文與期刊論文的實證數據，為研究建立了扎實的文獻基礎。<br><br>
+            在研究過程中，我深入探索了 AHP（層級分析法）、SEM（結構方程模型）以及路徑分析等量化研究方法，並整合了各文獻的關鍵統計數據，形成完整的研究架構。最令我印象深刻的發現，是消費者行為中「自利與利他的拉扯」——數據清楚指出，再崇高的 ESG 理念，也必須透過實際的服務體驗才能轉化為購買行動。<br><br>
+            針對小農在綠色電商上遇到的轉換率痛點，我整合提出了三大 AI 解方：包含解決回應性的「AI 智能客服」、降低運費成本的「動態定價演算」，以及防漂綠的「AI 溯源機制」。我認為科技是農業轉型不可或缺的助力，這也是我未來希望持續深入研究的方向。謝謝！
+          </p>
+        </div>
+      </div>
+
+      <!-- 成員 3 -->
+      <div class="member-card">
+        <div class="member-photo-wrap">
+          <img src="assets/images/member-3.jpg" alt="王和賢" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="member-photo-placeholder" style="display:none;">🍀</div>
+        </div>
+        <div class="member-info">
+          <div class="member-name">王和賢</div>
+          <div class="member-role">影片剪輯 / 多媒體製作</div>
+          <p class="member-bio">
+            大家好，我是王和賢，目前就讀屏科大農企管理系二年級。在這次的期末團隊報告中，我主要負責<strong>自我介紹影片的拍攝與剪輯</strong>，讓研究成果能夠以更生動、直觀的影像方式呈現給觀眾。<br><br>
+            透過這次的研究專題，我深刻體會到農產品電商目前所面臨的結構性困境——農產品電商產值不到整體農業的 5%，背後藏著消費者對服務品質的高度期待與現實供給之間的落差。這不僅僅是行銷問題，更是一個涉及科技、物流、信任與永續的系統性挑戰。<br><br>
+            我們團隊不只找出了服務品質與易用性的核心問題，更整合出了 AI 科技的實務解方。負責影片製作的過程中，我學習到如何將複雜的學術數據轉化為一般人也能理解的視覺語言，這對我未來在農業行銷與數位內容領域的發展，有著非常寶貴的啟發。期待大家喜歡我們的研究成果！謝謝！
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <p>
+    <strong>AI 驅動與 ESG 永續思維下之綠色農產電商消費者行為與行銷戰略結構性分析</strong>
+  </p>
+  <p style="margin-top:.5rem;">
+    屏東科技大學農企業管理系 ⋅ 期末研究成果 ⋅ 2025
+  </p>
+  <p style="margin-top:.5rem; font-size:.75rem; opacity:.5;">
+    本網站為學術研究成果展示用途。所有數據均來自已發表之學術論文。
+  </p>
+</footer>
+
+</body>
+</html>
